@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Convite de Formatura</title>
+<style>
+  :root { --ouro: #c9a24a; --fundo: #0f1b2d; --texto: #f4efe3; --suave: #b9b2a3; }
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    min-height: 100vh; display: grid; place-items: center; padding: 24px;
+    background: radial-gradient(circle at 50% 0%, #1d3354, var(--fundo) 70%);
+    color: var(--texto); font-family: Georgia, "Times New Roman", serif;
+  }
+  /* fundo com elementos de engenharia, bem apagado */
+  .fundo { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; opacity: .09; pointer-events: none; }
+  .cartao {
+    width: 100%; max-width: 520px; text-align: center; padding: 40px 32px 48px;
+    border: 1px solid var(--ouro); border-radius: 4px; position: relative; z-index: 1;
+    background: rgba(15, 27, 45, .88);
+  }
+  .cartao::before { content: ""; position: absolute; inset: 8px; border: 1px solid rgba(201,162,74,.35); pointer-events: none; }
+  /* galeria: as fotos ficam lado a lado e deslizam na horizontal a cada tela */
+  .galeria { overflow: hidden; border: 1px solid var(--ouro); border-radius: 4px; margin-bottom: 24px; position: relative; }
+  .trilho { display: flex; transition: transform 1s cubic-bezier(.65, 0, .35, 1); }
+  .trilho img { flex: 0 0 100%; width: 100%; height: 340px; object-fit: cover; object-position: center 20%; display: block; }
+  h1, h2 { color: var(--ouro); font-weight: normal; letter-spacing: .04em; margin-bottom: 18px; }
+  h1 { font-size: 30px; } h2 { font-size: 24px; }
+  p { font-size: 18px; line-height: 1.6; margin-bottom: 14px; white-space: pre-line; }
+  .pequeno { font-size: 14px; color: var(--suave); }
+  input {
+    width: 100%; padding: 14px; margin: 10px 0 18px; font: inherit; font-size: 18px; text-align: center;
+    background: transparent; color: var(--texto); border: 1px solid var(--ouro); border-radius: 4px;
+  }
+  button, .botao {
+    display: inline-block; padding: 12px 30px; font: inherit; font-size: 16px; letter-spacing: .08em;
+    background: var(--ouro); color: var(--fundo); border: 0; border-radius: 4px; cursor: pointer;
+    text-decoration: none; margin: 6px;
+  }
+  button.secundario { background: transparent; color: var(--ouro); border: 1px solid var(--ouro); }
+  button:focus-visible, .botao:focus-visible, input:focus-visible { outline: 2px solid var(--texto); outline-offset: 3px; }
+  .info { text-align: left; margin: 20px 0; border-top: 1px solid rgba(201,162,74,.35); }
+  .info div { padding: 12px 0; border-bottom: 1px solid rgba(201,162,74,.35); font-size: 17px; }
+  .info b { color: var(--ouro); display: block; font-weight: normal; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; }
+  .pontos { margin-top: 28px; display: flex; gap: 8px; justify-content: center; }
+  .pontos span { width: 8px; height: 8px; border-radius: 50%; background: rgba(201,162,74,.3); }
+  .pontos span.ativo { background: var(--ouro); }
+  .tela { animation: surgir .8s ease .25s both; }
+  @keyframes surgir { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  @media (max-width: 480px) { .trilho img { height: 280px; } .cartao { padding: 28px 20px 36px; } }
+  @media (prefers-reduced-motion: reduce) { .tela { animation: none; } .trilho { transition: none; } }
+</style>
+</head>
+<body>
+
+<svg class="fundo" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"
+     fill="none" stroke="#c9a24a" stroke-width="1.5">
+  <defs>
+    <pattern id="grade" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" stroke-width=".6"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="800" fill="url(#grade)" stroke="none"/>
+  <!-- guindaste -->
+  <path d="M90 780V140M120 780V140M90 140h30M90 200l30 40M120 200l-30 40M90 280l30 40M120 280l-30 40M90 360l30 40M120 360l-30 40M90 440l30 40M120 440l-30 40M90 520l30 40M120 520l-30 40M90 600l30 40M120 600l-30 40"/>
+  <path d="M60 140h420M60 120h60M105 140V90M105 90L60 140M105 90L480 140M380 140v120M370 260h20v20h-20z"/>
+  <!-- prédio em construção -->
+  <path d="M820 780V330h220v450M820 400h220M820 470h220M820 540h220M820 610h220M820 680h220M893 330v450M966 330v450"/>
+  <path d="M840 345h35v40h-35zM913 345h35v40h-35zM986 345h35v40h-35zM840 415h35v40h-35zM913 415h35v40h-35zM986 415h35v40h-35z"/>
+  <path d="M800 330V250M1060 330V250M800 250h260M800 290h260" stroke-dasharray="6 6"/>
+  <!-- cota (linha de dimensão) -->
+  <path d="M820 300h220M820 292v16M1040 292v16"/>
+  <text x="905" y="290" fill="#c9a24a" stroke="none" font-size="16" font-family="monospace">22,00</text>
+  <!-- compasso -->
+  <path d="M600 90l-50 160M600 90l50 160M580 160h40"/>
+  <circle cx="600" cy="80" r="10"/>
+  <!-- esquadro -->
+  <path d="M250 640h240L250 450z M285 605h130L285 505z"/>
+  <!-- treliça / ponte -->
+  <path d="M560 760h560M560 700h560M560 760l40-60 40 60 40-60 40 60 40-60 40 60 40-60 40 60 40-60 40 60 40-60 40 60 40-60 40 60" transform="translate(-40 -20)"/>
+  <!-- capacete -->
+  <path d="M1080 170a70 60 0 0 1 140 0zM1065 170h170M1135 110v-10"/>
+</svg>
+
+<main class="cartao" aria-live="polite">
+  <div class="galeria"><div class="trilho" id="trilho"></div></div>
+  <div id="conteudo"></div>
+</main>
+
+<script>
+/* ===================== EDITE AQUI ===================== */
+
+const FORMANDO = "Ivan";
+
+// Informações finais do evento
+const EVENTO = {
+  data: "Sábado, 00 de janeiro de 2027",
+  horario: "20h00",
+  local: "Nome do salão",
+  endereco: "Rua Exemplo, 123 — Bairro, Cidade/UF",
+  mapa: "https://maps.google.com/?q=Aracaju",   // link do Google Maps
+  traje: "Esporte fino",
+  confirmarAte: "00/12/2026",
+  whatsapp: "5579999999999",                   // número para confirmar presença (só dígitos)
+};
+
+// Fotos, na ordem em que passam: tela inicial, saudação, uma por etapa e a tela final.
+const FOTOS = {
+  inicial:  "fotos/foto14.jpg",
+  saudacao: "fotos/foto08.jpg",
+  final:    "fotos/foto06.jpg",
+};
+
+// Etapas do convite. "texto" é o texto GENÉRICO, usado para quem não tem texto próprio.
+// Use {nome} para inserir o primeiro nome do convidado.
+const ETAPAS = [
+  { id: "jornada", foto: "fotos/foto11.jpg", titulo: "A jornada", texto: "{nome}, foram anos de estudo, noites em claro e muito esforço.\nE quem esteve por perto fez toda a diferença." },
+  { id: "colacao", foto: "fotos/foto02.jpg", titulo: "A colação", texto: "Primeiro, a colação de grau: o momento oficial em que recebo o título de Engenheiro Civil." },
+  { id: "festa",   foto: "fotos/foto09.jpg", titulo: "A festa",   texto: "Depois, a comemoração: jantar, música e muita alegria ao lado de quem eu amo." },
+  { id: "voce",    foto: "fotos/foto13.jpg", titulo: "Você",      texto: "{nome}, sua presença vai tornar esse dia ainda mais especial." },
+];
+
+const BOAS_VINDAS_GENERICA = "Que alegria ter você aqui. Preparei este convite com muito carinho.";
+
+// TEXTOS: cada bloco é um conjunto de mensagens. Várias pessoas podem usar o mesmo bloco
+// (ex.: "faculdade" para todos os amigos da faculdade).
+// "boasVindas" é a saudação; as outras chaves são os ids das etapas. Etapa que faltar usa o texto genérico.
+const TEXTOS = {
+  angelly: {
+    boasVindas: "Minha princesa Evinha, você chegou de repente em minha vida e rapidamente se tornou uma pessoa muito especial.\nTudo começou em 26/11, com uma mensagem que você me mandou sem querer no TikTok. E no mesmo dia ainda me deu a moral de me seguir no Instagram.",
+    jornada: "No dia 02/12 nos vimos pela primeira vez: dez minutinhos no banco do carro. No dia 05/12 saímos para almoçar, coisa que eu nunca tinha feito com ninguém.\nCom seu jeitinho risonho e espontâneo, demonstrando seu carinho e o que sentia de verdade, você me conquistou. Me contou seus medos, sonhos e desejos, e isso me fez ver que você seria a mulher da minha vida.",
+    colacao: "Você chegou no final da minha caminhada na faculdade, mas desde as primeiras mensagens se mostrou uma mulher parceira, que estaria sempre comigo. Mesmo sem poder estar presente no TCC, fez questão de acompanhar tudo por chamada de vídeo e vibrou junto comigo no final.\nNa colação, quando eu olhar para você, depois de tudo que passei, vou ver a mulher incrível que Deus colocou em minha vida.",
+    festa: "Na festa, vou comemorar com a certeza de que tudo na vida são fases, e de que estou vivendo uma das melhores da minha vida. Sei que ainda vai melhorar muito, com você ao meu lado.\nEntão prepare esse sorriso, princesa: a noite é para comemorarmos juntos.",
+    voce: "Diferentemente de outros momentos, eu tive a certeza de que por você eu iria acordar todos os dias motivado, inspirado e pronto para vencer todos os leões do dia.\nQuero construir com você um relacionamento em que os dois cresçam juntos, um apoiando as metas e os sonhos do outro: viajar, aproveitar nossos momentos a sós, conquistar nossas coisas, ter sucesso na carreira, formar uma família linda e estar sempre perto de Deus.",
+  },
+  // faculdade: {
+  //   boasVindas: "...",
+  //   jornada: "...",
+  // },
+};
+
+// CONVIDADOS: nome e sobrenome -> primeiro nome (para as frases) + bloco de TEXTOS.
+// Maiúsculas e acentos não importam. Se a pessoa digitar sobrenomes a mais, ainda é reconhecida.
+// Quem não estiver aqui recebe o convite com os textos genéricos.
+const CONVIDADOS = {
+  "Angelly Evellyn": { nome: "Angelly", textos: "angelly" },
+  // "Fulano de Tal":   { nome: "Fulano",  textos: "faculdade" },
+  // "Ciclano Souza":   { nome: "Ciclano", textos: "faculdade" },
+};
+
+/* ===================== FIM DA EDIÇÃO ===================== */
+
+const trilho = document.getElementById("trilho");
+const conteudo = document.getElementById("conteudo");
+const normalizar = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").trim().toLowerCase().replace(/\s+/g, " ");
+const escapar = s => s.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const capitalizar = s => s.replace(/(^|\s)\S/g, l => l.toUpperCase());
+
+// ordem das fotos no trilho: inicial, saudação, etapas, final
+const SEQUENCIA = [FOTOS.inicial, FOTOS.saudacao, ...ETAPAS.map(e => e.foto), FOTOS.final];
+trilho.innerHTML = SEQUENCIA.map(s => `<img src="${s}" alt="Foto de formatura de ${escapar(FORMANDO)}">`).join("");
+
+let convidado = null; // { nome, textos: {...} }
+
+// Procura o convidado pelo nome completo: vale o cadastro com mais palavras, todas presentes no que foi digitado.
+function acharConvidado(digitado) {
+  const palavras = normalizar(digitado).split(" ");
+  let melhor = null, tamanho = 0;
+  for (const [chave, c] of Object.entries(CONVIDADOS)) {
+    const p = normalizar(chave).split(" ");
+    if (p.length > tamanho && p.every(x => palavras.includes(x))) { melhor = c; tamanho = p.length; }
+  }
+  if (melhor) return { nome: melhor.nome, textos: TEXTOS[melhor.textos] || {} };
+  return { nome: capitalizar(palavras[0]), textos: {} };
+}
+
+function mostrar(indiceFoto, html) {
+  trilho.style.transform = `translateX(-${indiceFoto * 100}%)`;
+  conteudo.innerHTML = `<div class="tela">${html}</div>`;
+  conteudo.querySelector("input, button, a")?.focus({ preventScroll: true });
+}
+
+const pontos = i => `<div class="pontos" aria-hidden="true">${ETAPAS.map((_, k) => `<span class="${k === i ? "ativo" : ""}"></span>`).join("")}</div>`;
+const texto = t => escapar(t.replaceAll("{nome}", convidado.nome));
+
+function telaInicial() {
+  mostrar(0, `
+    <h1>Seja bem-vindo(a)!</h1>
+    <p>Você foi escolhido(a) para comemorar comigo e com minha família um dos momentos mais especiais da minha vida: a minha formatura.</p>
+    <form id="form">
+      <label class="pequeno" for="nome">Para começar, digite seu nome e sobrenome:</label>
+      <input id="nome" autocomplete="name" required placeholder="Nome e sobrenome">
+      <button type="submit">Abrir convite</button>
+    </form>`);
+  document.getElementById("form").onsubmit = e => {
+    e.preventDefault();
+    convidado = acharConvidado(document.getElementById("nome").value);
+    telaSaudacao();
+  };
+}
+
+function telaSaudacao() {
+  mostrar(1, `
+    <h1>Olá, ${escapar(convidado.nome)}!</h1>
+    <p>${texto(convidado.textos.boasVindas || BOAS_VINDAS_GENERICA)}</p>
+    <button onclick="telaEtapa(0)">Continuar</button>`);
+}
+
+function telaEtapa(i) {
+  const e = ETAPAS[i];
+  mostrar(i + 2, `
+    <h2>${escapar(e.titulo)}</h2>
+    <p>${texto(convidado.textos[e.id] || e.texto)}</p>
+    <button class="secundario" onclick="${i ? `telaEtapa(${i - 1})` : "telaSaudacao()"}">Voltar</button>
+    <button onclick="${i < ETAPAS.length - 1 ? `telaEtapa(${i + 1})` : "telaFinal()"}">Continuar</button>
+    ${pontos(i)}`);
+}
+
+function telaFinal() {
+  const msg = encodeURIComponent(`Olá, ${FORMANDO}! Aqui é ${convidado.nome}. Confirmo minha presença na sua formatura!`);
+  mostrar(SEQUENCIA.length - 1, `
+    <h2>Anote na agenda</h2>
+    <div class="info">
+      <div><b>Data</b>${escapar(EVENTO.data)}</div>
+      <div><b>Horário</b>${escapar(EVENTO.horario)}</div>
+      <div><b>Local</b>${escapar(EVENTO.local)}<br><span class="pequeno">${escapar(EVENTO.endereco)}</span></div>
+      <div><b>Traje</b>${escapar(EVENTO.traje)}</div>
+      <div><b>Confirme até</b>${escapar(EVENTO.confirmarAte)}</div>
+    </div>
+    <a class="botao" href="https://wa.me/${EVENTO.whatsapp}?text=${msg}" target="_blank" rel="noopener">Confirmar presença</a>
+    <a class="botao" href="${EVENTO.mapa}" target="_blank" rel="noopener">Ver no mapa</a>
+    <p class="pequeno" style="margin-top:20px">Com carinho, ${escapar(FORMANDO)} e família.</p>
+    <button class="secundario" onclick="telaEtapa(${ETAPAS.length - 1})">Voltar</button>`);
+}
+
+telaInicial();
+</script>
+</body>
+</html>
